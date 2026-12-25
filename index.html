@@ -462,9 +462,33 @@
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* Load three.js with fallback mirrors: some networks/filters block one CDN
+   host as a subresource even though it's reachable by direct navigation,
+   so try a couple of alternates before giving up and showing the 3D-unavailable message. */
 (function(){
+  var sources = [
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+    "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+    "https://unpkg.com/three@0.128.0/build/three.min.js"
+  ];
+  function begin(){
+    if (typeof window.__startHomePlate === 'function') { window.__startHomePlate(); }
+    else { setTimeout(begin, 15); }
+  }
+  function tryNext(i){
+    if (i >= sources.length){ begin(); return; }
+    var s = document.createElement('script');
+    s.src = sources[i];
+    s.onload = begin;
+    s.onerror = function(){ tryNext(i+1); };
+    document.head.appendChild(s);
+  }
+  tryNext(0);
+})();
+</script>
+<script>
+window.__startHomePlate = function(){
   "use strict";
 
   /* ---------------- gameplay constants (normalized pitch space, unaffected by 3D rendering) ---------------- */
@@ -1483,5 +1507,5 @@
   } else {
     boot(restored);
   }
-})();
+};
 </script>
