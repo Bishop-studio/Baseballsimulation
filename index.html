@@ -462,48 +462,9 @@
   </div>
 </div>
 
+<script src="three.min.js"></script>
 <script>
-/* Load three.js with fallback mirrors: some networks/filters block one CDN
-   host as a subresource even though it's reachable by direct navigation,
-   so try a couple of alternates before giving up and showing the 3D-unavailable message. */
 (function(){
-  var sources = [
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
-    "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
-    "https://unpkg.com/three@0.128.0/build/three.min.js"
-  ];
-  var TIMEOUT_MS = 7000;
-  function begin(){
-    if (typeof window.__startHomePlate === 'function') { window.__startHomePlate(); }
-    else { setTimeout(begin, 15); }
-  }
-  function tryNext(i){
-    if (i >= sources.length){ begin(); return; } // all mirrors failed; __startHomePlate shows the fallback message
-    var done = false;
-    var timer = setTimeout(function(){ // some blockers hang the request instead of erroring
-      if (done) return; done = true;
-      tryNext(i+1);
-    }, TIMEOUT_MS);
-    var s = document.createElement('script');
-    s.src = sources[i];
-    s.onload = function(){
-      if (done) return; done = true;
-      clearTimeout(timer);
-      if (typeof THREE !== 'undefined') { begin(); } // confirm the global actually showed up
-      else { tryNext(i+1); }
-    };
-    s.onerror = function(){
-      if (done) return; done = true;
-      clearTimeout(timer);
-      tryNext(i+1);
-    };
-    document.head.appendChild(s);
-  }
-  tryNext(0);
-})();
-</script>
-<script>
-window.__startHomePlate = function(){
   "use strict";
 
   /* ---------------- gameplay constants (normalized pitch space, unaffected by 3D rendering) ---------------- */
@@ -1522,5 +1483,5 @@ window.__startHomePlate = function(){
   } else {
     boot(restored);
   }
-};
+})();
 </script>
