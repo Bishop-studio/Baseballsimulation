@@ -472,16 +472,31 @@
     "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
     "https://unpkg.com/three@0.128.0/build/three.min.js"
   ];
+  var TIMEOUT_MS = 7000;
   function begin(){
     if (typeof window.__startHomePlate === 'function') { window.__startHomePlate(); }
     else { setTimeout(begin, 15); }
   }
   function tryNext(i){
-    if (i >= sources.length){ begin(); return; }
+    if (i >= sources.length){ begin(); return; } // all mirrors failed; __startHomePlate shows the fallback message
+    var done = false;
+    var timer = setTimeout(function(){ // some blockers hang the request instead of erroring
+      if (done) return; done = true;
+      tryNext(i+1);
+    }, TIMEOUT_MS);
     var s = document.createElement('script');
     s.src = sources[i];
-    s.onload = begin;
-    s.onerror = function(){ tryNext(i+1); };
+    s.onload = function(){
+      if (done) return; done = true;
+      clearTimeout(timer);
+      if (typeof THREE !== 'undefined') { begin(); } // confirm the global actually showed up
+      else { tryNext(i+1); }
+    };
+    s.onerror = function(){
+      if (done) return; done = true;
+      clearTimeout(timer);
+      tryNext(i+1);
+    };
     document.head.appendChild(s);
   }
   tryNext(0);
