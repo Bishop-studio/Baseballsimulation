@@ -452,7 +452,7 @@
     </div>
     <div class="inning-banner" id="inningBanner" style="position:absolute; top:10px; left:0; right:0; text-align:center;"></div>
     <div class="slowmo-banner" id="slowmoBanner">슬로우 모션 작동 중</div>
-    <div id="threeFail" hidden style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:13px; background:#0c1726;">3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
+    <div id="threeFail" hidden style="position:absolute; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:12px; line-height:1.6; word-break:break-word; background:#0c1726;">3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
   </div>
 
   <div class="dock">
@@ -462,10 +462,13 @@
   </div>
 </div>
 
-<script src="three.min.js"></script>
+<script src="three.min.js" onerror="window.__threeScriptLoadError=true"></script>
 <script>
 (function(){
   "use strict";
+  window.addEventListener('error', function(e){
+    window.__lastWindowError = (e && e.message) ? e.message : String(e);
+  });
 
   /* ---------------- gameplay constants (normalized pitch space, unaffected by 3D rendering) ---------------- */
   var ZONE_HW = 0.105, ZONE_Y0 = 0.47, ZONE_Y1 = 0.91; // narrower, taller box — closer to a real strike zone's proportions
@@ -1472,8 +1475,25 @@
   loadWallet();
   renderWallet();
 
-  if(HAS_THREE){ initThree(); }
-  else { var tf = document.getElementById('threeFail'); if(tf) tf.hidden = false; }
+  if(HAS_THREE){
+    try{ initThree(); }
+    catch(e){
+      var tfE = document.getElementById('threeFail');
+      if(tfE){
+        tfE.hidden = false;
+        tfE.textContent = '3D 화면을 초기화하는 중 오류가 발생했어요: ' + (e && e.message ? e.message : e) + ' (' + (navigator.userAgent||'') + ')';
+      }
+    }
+  } else {
+    var tf = document.getElementById('threeFail');
+    if(tf){
+      tf.hidden = false;
+      var why = window.__threeScriptLoadError
+        ? 'three.min.js 파일 자체를 받아오지 못했어요 (파일 경로/호스팅 문제).'
+        : (window.__lastWindowError ? ('스크립트 실행 중 오류: ' + window.__lastWindowError) : 'three.min.js는 받았지만 THREE 객체가 만들어지지 않았어요.');
+      tf.textContent = '3D 라이브러리를 불러오지 못했어요. ' + why + ' (' + (navigator.userAgent||'') + ')';
+    }
+  }
 
   /* ---------------- boot (with hot-reload support) ---------------- */
   var restored = null;
