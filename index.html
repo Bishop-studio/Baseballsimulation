@@ -464,6 +464,21 @@
 </div>
 
 <script>
+window.__lastWindowError = null;
+window.addEventListener('error', function(e){
+  var msg = (e && e.message) ? e.message : String(e);
+  var loc = (e && e.filename) ? (' @' + e.filename.replace(/^.*\//,'') + ':' + e.lineno) : '';
+  window.__lastWindowError = msg + loc;
+  try{
+    var tf = document.getElementById('threeFail');
+    if(tf){
+      tf.hidden = false;
+      tf.textContent = '[빌드 1227-E] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
+    }
+  }catch(e2){}
+});
+</script>
+<script>
 /**
  * @license
  * Copyright 2010-2021 Three.js Authors
