@@ -525,9 +525,9 @@ window.addEventListener('error', function(e){
   /* ---------------- pitch arsenal ---------------- */
   var PITCH_TYPES = {
     fourseam: { label:'포심',   speedMin:142, speedMax:150, strikeProb:0.55, curveX:[0.16,0.24], curveY:[0,0],        weight:1, snake:true },
-    sweeper:  { label:'스위퍼', speedMin:115, speedMax:123, strikeProb:0.40, curveX:[0.22,0.30], curveY:[0.015,0.04], weight:1, fixedSign:1 },
-    changeup: { label:'체인지업', speedMin:102, speedMax:112, strikeProb:0.55, curveX:[0.20,0.28], curveY:[0.03,0.06],  weight:1, fixedSign:-1 },
-    rising:   { label:'라이징 패스트볼', speedMin:144, speedMax:151, strikeProb:0.58, curveX:[0,0], curveY:[-0.19,-0.13], weight:1, fixedSign:0 }
+    sweeper:  { label:'스위퍼', speedMin:115, speedMax:123, strikeProb:0.40, curveX:[0.38,0.52], curveY:[0.015,0.04], weight:1, fixedSign:1 },
+    changeup: { label:'체인지업', speedMin:102, speedMax:112, strikeProb:0.55, curveX:[0.34,0.46], curveY:[0.03,0.06],  weight:1, fixedSign:-1 },
+    rising:   { label:'라이징 패스트볼', speedMin:144, speedMax:151, strikeProb:0.58, curveX:[0,0], curveY:[-0.36,-0.26], weight:1, fixedSign:0 }
   };
   var PITCH_KEYS = Object.keys(PITCH_TYPES);
   var PITCH_BALL_TINT = {
