@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>홈플레이트</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="타이밍에 맞춰 스윙하는 3D 야구 타격 게임. 투수가 포심(뱀직구)/스위퍼/체인지업/라이징 패스트볼 네 가지 구종을 실제로 와인드업해서 던지고, 타자가 3D로 스윙한다. 타이밍이 좋을수록 홈런·장타 확률이 올라가는 확률형 타격 시스템이며, 안타·2루타·3루타·홈런마다 100/200/300/400점을 얻는 점수 시스템이 있다. 9이닝 경기이고, 최종 점수의 10분의 1을 코인으로 지급받아 상점에서 10초간 공을 느리게 보여주는 슬로우모션 아이템을 구매할 수 있다. 전광판과 관중석이 있는 밤 야외 경기장 배경의 미니 야구 게임으로, 모바일 프로야구 게임과 비슷하다.">
@@ -372,10 +377,12 @@
   }
   .slowmo-banner.show{ opacity:1; }
 </style>
+</head>
+<body>
 
 <div class="app">
   <h1 class="title">HOME PLATE</h1>
-  <div style="text-align:center; font-size:9px; color:var(--muted); opacity:.5;">빌드 1227-D</div>
+  <div style="text-align:center; font-size:9px; color:var(--muted); opacity:.5;">빌드 1227-F (charset 수정판)</div>
   <div class="top-row">
     <p class="subtitle">타이밍에 맞춰 스윙하는 3D 미니 야구 게임</p>
     <span class="coin-badge" id="coinBadge">코인 0</span>
@@ -453,7 +460,7 @@
     </div>
     <div class="inning-banner" id="inningBanner" style="position:absolute; top:10px; left:0; right:0; text-align:center;"></div>
     <div class="slowmo-banner" id="slowmoBanner">슬로우 모션 작동 중</div>
-    <div id="threeFail" hidden style="position:absolute; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:12px; line-height:1.6; word-break:break-word; background:#0c1726;">[빌드 1227-D] 3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
+    <div id="threeFail" hidden style="position:absolute; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:12px; line-height:1.6; word-break:break-word; background:#0c1726;">[빌드 1227-F (charset 수정판)] 3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
   </div>
 
   <div class="dock">
@@ -473,7 +480,7 @@ window.addEventListener('error', function(e){
     var tf = document.getElementById('threeFail');
     if(tf){
       tf.hidden = false;
-      tf.textContent = '[빌드 1227-E] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
+      tf.textContent = '[빌드 1227-F (charset 수정판)] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
     }
   }catch(e2){}
 });
@@ -498,7 +505,7 @@ window.addEventListener('error', function(e){
       var tfLive = document.getElementById('threeFail');
       if(tfLive){
         tfLive.hidden = false;
-        tfLive.textContent = '[빌드 1227-D] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
+        tfLive.textContent = '[빌드 1227-F (charset 수정판)] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
       }
     }catch(e2){}
   });
@@ -1538,3 +1545,5 @@ window.addEventListener('error', function(e){
   }
 })();
 </script>
+</body>
+</html>
