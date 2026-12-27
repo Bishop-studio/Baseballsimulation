@@ -375,6 +375,7 @@
 
 <div class="app">
   <h1 class="title">HOME PLATE</h1>
+  <div style="text-align:center; font-size:9px; color:var(--muted); opacity:.5;">빌드 1227-D</div>
   <div class="top-row">
     <p class="subtitle">타이밍에 맞춰 스윙하는 3D 미니 야구 게임</p>
     <span class="coin-badge" id="coinBadge">코인 0</span>
@@ -452,7 +453,7 @@
     </div>
     <div class="inning-banner" id="inningBanner" style="position:absolute; top:10px; left:0; right:0; text-align:center;"></div>
     <div class="slowmo-banner" id="slowmoBanner">슬로우 모션 작동 중</div>
-    <div id="threeFail" hidden style="position:absolute; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:12px; line-height:1.6; word-break:break-word; background:#0c1726;">3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
+    <div id="threeFail" hidden style="position:absolute; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:12px; line-height:1.6; word-break:break-word; background:#0c1726;">[빌드 1227-D] 3D 라이브러리를 불러오지 못했어요. 네트워크 연결을 확인한 뒤 새로고침해 주세요.</div>
   </div>
 
   <div class="dock">
@@ -475,7 +476,16 @@
 (function(){
   "use strict";
   window.addEventListener('error', function(e){
-    window.__lastWindowError = (e && e.message) ? e.message : String(e);
+    var msg = (e && e.message) ? e.message : String(e);
+    var loc = (e && e.filename) ? (' @' + e.filename.replace(/^.*\//,'') + ':' + e.lineno) : '';
+    window.__lastWindowError = msg + loc;
+    try{
+      var tfLive = document.getElementById('threeFail');
+      if(tfLive){
+        tfLive.hidden = false;
+        tfLive.textContent = '[빌드 1227-D] 스크립트 오류: ' + msg + loc + ' (' + (navigator.userAgent||'') + ')';
+      }
+    }catch(e2){}
   });
 
   /* ---------------- gameplay constants (normalized pitch space, unaffected by 3D rendering) ---------------- */
